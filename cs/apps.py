@@ -9,9 +9,6 @@ DEFAULT_CFG = {
 }
 
 
-MODULE_NAME = "cs"
-
-
 class CsConfig(AppConfig):
     name = MODULE_NAME
 
