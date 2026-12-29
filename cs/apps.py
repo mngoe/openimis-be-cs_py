@@ -2,17 +2,10 @@ from django.apps import AppConfig
 
 MODULE_NAME = "cs"
 
-# Cheques (cheque santé) are a national register with no location of their own:
-# they are protected by rights, not by districts. cs has no right of its own, so
-# the defaults mirror the frontend (fe-cmr-cs CmrCsModuleMainMenu), which shows the
-# cheque screens to a user holding ANY of the claim rights 111002..111007.
-# Each list is read as "any of"; override through ModuleConfiguration("cs").
-CLAIM_RIGHTS = ["111002", "111003", "111004", "111005", "111006", "111007"]
-
 DEFAULT_CFG = {
-    "gql_query_cheques_perms": CLAIM_RIGHTS,
-    "gql_mutation_update_cheques_perms": CLAIM_RIGHTS,
-    "cheque_upload_perms": CLAIM_RIGHTS,
+    "gql_query_cheques_perms": ["113000"],
+    "gql_mutation_update_cheques_perms": ["113000"],
+    "cheque_upload_perms": ["113000"],
 }
 
 
